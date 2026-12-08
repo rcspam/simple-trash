@@ -33,7 +33,14 @@ PlasmoidItem {
     property bool emptying: false
 
     Plasmoid.title: i18n("Trash")
-    Plasmoid.icon: hasContents ? "user-trash-full" : "user-trash"
+    // Custom icons (name or file path) when enabled; theme icons otherwise
+    // or when a custom one is left unset.
+    readonly property bool useCustom: Plasmoid.configuration.useCustomIcons
+    readonly property string emptyIcon:
+        (useCustom && Plasmoid.configuration.emptyIcon) || "user-trash"
+    readonly property string fullIcon:
+        (useCustom && Plasmoid.configuration.fullIcon) || "user-trash-full"
+    Plasmoid.icon: hasContents ? fullIcon : emptyIcon
     Plasmoid.backgroundHints: PlasmaCore.Types.NoBackground
     // Like the task manager: take the whole panel thickness instead of
     // sitting inside the panel padding.
@@ -66,8 +73,6 @@ PlasmoidItem {
             onTriggered: root.confirmAndEmpty()
         }
     ]
-
-    Component.onCompleted: Plasmoid.removeInternalAction("configure")
 
     Accessible.name: Plasmoid.title
     Accessible.description: statusText

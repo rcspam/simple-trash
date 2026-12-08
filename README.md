@@ -8,7 +8,10 @@ Pure QML Plasma 6 trash widget (`org.rapha.trash`), a drop-in replacement for
 - switches empty/full by watching `$XDG_DATA_HOME/Trash/files`;
 - click opens `trash:/` in Dolphin, dropped files go to the trash
   (`kioclient move`), "Empty Trash" asks for confirmation (`kdialog`) then runs
-  `ktrash6 --empty`.
+  `ktrash6 --empty`;
+- settings page (right click, Configure): theme icons or custom icons for
+  the empty and full trash, as an icon name or an SVG/PNG file. Stored in
+  the applet config (`useCustomIcons`, `emptyIcon`, `fullIcon`).
 
 Install or update:
 

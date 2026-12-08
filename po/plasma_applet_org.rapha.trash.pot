@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.rapha.trash\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 14:23+0100\n"
+"POT-Creation-Date: 2026-12-08 14:37+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,40 +18,97 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
+#: package/contents/config/config.qml:6
+#, kde-format
+msgid "Icons"
+msgstr ""
+
+#: package/contents/ui/configIcons.qml:70
+#, kde-format
+msgid "Choose an icon…"
+msgstr ""
+
+#: package/contents/ui/configIcons.qml:78
+#, kde-format
+msgid "Theme icon (%1)"
+msgstr ""
+
+#: package/contents/ui/configIcons.qml:85
+#, kde-format
+msgid "Choose…"
+msgstr ""
+
+#: package/contents/ui/configIcons.qml:90
+#, kde-format
+msgid "Use Theme Icon"
+msgstr ""
+
+#: package/contents/ui/configIcons.qml:107
+#, kde-format
+msgid "Icons:"
+msgstr ""
+
+#: package/contents/ui/configIcons.qml:108
+#, kde-format
+msgid "From the icon theme"
+msgstr ""
+
+#: package/contents/ui/configIcons.qml:113
+#, kde-format
+msgid "Custom"
+msgstr ""
+
+#: package/contents/ui/configIcons.qml:121
+#, kde-format
+msgid "Empty trash:"
+msgstr ""
+
+#: package/contents/ui/configIcons.qml:128
+#, kde-format
+msgid "Full trash:"
+msgstr ""
+
+#: package/contents/ui/configIcons.qml:139
+#, kde-format
+msgid ""
+"Pick an icon from any installed theme, or an image file (SVG or PNG) with "
+"“Browse…” in the dialog. An unset icon falls back to the theme icon."
+msgstr ""
+
 #: package/contents/ui/main.qml:35
 #, kde-format
 msgid "Trash"
 msgstr ""
 
-#: package/contents/ui/main.qml:43
+#: package/contents/ui/main.qml:53
 #, kde-format
 msgid "Emptying…"
 msgstr ""
 
-#: package/contents/ui/main.qml:46
+#: package/contents/ui/main.qml:56
 #, kde-format
 msgid "One item"
 msgid_plural "%1 items"
 msgstr[0] ""
 msgstr[1] ""
 
-#: package/contents/ui/main.qml:48
+#: package/contents/ui/main.qml:58
 #, kde-format
 msgid "Empty"
 msgstr ""
 
-#: package/contents/ui/main.qml:55
+#: package/contents/ui/main.qml:65
 #, kde-format
 msgid "Open"
 msgstr ""
 
-#: package/contents/ui/main.qml:60 package/contents/ui/main.qml:126
-#: package/contents/ui/main.qml:129
+#: package/contents/ui/main.qml:70 package/contents/ui/main.qml:134
+#: package/contents/ui/main.qml:137
 #, kde-format
 msgid "Empty Trash"
 msgstr ""
 
-#: package/contents/ui/main.qml:128
+#: package/contents/ui/main.qml:136
 #, kde-format
 msgid "Do you really want to empty the trash? All items will be deleted."
 msgstr ""
