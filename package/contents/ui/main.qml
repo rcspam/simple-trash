@@ -118,96 +118,135 @@ PlasmoidItem {
         }
     }
 
-    // Dolphin windows showing the trash minimize into this icon (magic
-    // lamp) instead of the Dolphin task: publish our geometry for them,
-    // shortly after the task manager has published its own.
+    // The Dolphin window opened by this widget belongs to it: it minimizes
+    // into this icon (magic lamp) instead of the Dolphin task. Other Dolphin
+    // windows are left alone, even when they show the trash. The window is
+    // tracked by its id, not its title, so browsing elsewhere in it changes
+    // nothing.
     TaskManager.TasksModel {
         id: tasksModel
         groupMode: TaskManager.TasksModel.GroupDisabled
         onRowsInserted: publishTimer.restart()
-        onDataChanged: publishTimer.restart()
-        onCountChanged: publishTimer.restart()
+        onRowsRemoved: publishTimer.restart()
     }
 
     Timer {
         id: publishTimer
         interval: 400
-        onTriggered: root.publishTrashWindows()
+        onTriggered: root.publishOwnedWindow()
     }
 
     // The task manager republishes its own geometry for every window from
-    // time to time (startup, layout changes); keep ours on top while a
-    // trash window exists.
-    property bool hasTrashWindow: false
+    // time to time (startup, layout changes); keep ours on top while our
+    // window exists.
     Timer {
         interval: 1500
         repeat: true
-        running: root.hasTrashWindow
-        onTriggered: root.publishTrashWindows()
+        running: root.ownedWindowId !== ""
+        onTriggered: root.publishOwnedWindow()
     }
 
-    function isTrashWindow(index) {
+    // Id of the window we opened, and the Dolphin windows that existed when
+    // we launched it (the new one is the one not in this list).
+    property string ownedWindowId: ""
+    property var launchSnapshot: null
+    property double launchTime: 0
+
+    function windowId(index) {
+        const ids = tasksModel.data(index, TaskManager.AbstractTasksModel.WinIdList);
+        return ids && ids.length > 0 ? String(ids[0]) : "";
+    }
+
+    function isDolphinWindow(index) {
         if (!tasksModel.data(index, TaskManager.AbstractTasksModel.IsWindow)) {
             return false;
         }
         const appId = String(tasksModel.data(index, TaskManager.AbstractTasksModel.AppId) || "")
             .replace(/\.desktop$/, "");
-        if (appId !== "org.kde.dolphin") {
-            return false;
-        }
-        // Dolphin titles its window after the current folder: "Trash — Dolphin".
-        const title = String(tasksModel.data(index, Qt.DisplayRole) || "");
-        return title === Plasmoid.title || title.startsWith(Plasmoid.title + " ");
+        return appId === "org.kde.dolphin";
     }
 
-    function trashWindowIndex() {
+    function dolphinWindowIds() {
+        const ids = [];
         for (let row = 0; row < tasksModel.count; row++) {
             const index = tasksModel.makeModelIndex(row);
-            if (isTrashWindow(index)) {
+            if (isDolphinWindow(index)) {
+                ids.push(windowId(index));
+            }
+        }
+        return ids;
+    }
+
+    function ownedWindowIndex() {
+        if (ownedWindowId === "") {
+            return null;
+        }
+        for (let row = 0; row < tasksModel.count; row++) {
+            const index = tasksModel.makeModelIndex(row);
+            if (windowId(index) === ownedWindowId) {
                 return index;
             }
         }
         return null;
     }
 
-    function publishTrashWindows() {
-        const item = root.fullRepresentationItem;
-        if (!item) {
+    // Picks up the window we just launched: the first Dolphin window that
+    // was not there at launch time, within a few seconds.
+    function adoptLaunchedWindow() {
+        if (!launchSnapshot) {
             return;
         }
-        let found = false;
+        if (Date.now() - launchTime > 10000) {
+            launchSnapshot = null;
+            return;
+        }
         for (let row = 0; row < tasksModel.count; row++) {
             const index = tasksModel.makeModelIndex(row);
-            if (isTrashWindow(index)) {
-                found = true;
-                const pos = item.mapToGlobal(0, 0);
-                tasksModel.requestPublishDelegateGeometry(index,
-                    Qt.rect(pos.x, pos.y, item.width, item.height), item);
+            const id = windowId(index);
+            if (isDolphinWindow(index) && id !== "" && launchSnapshot.indexOf(id) < 0) {
+                ownedWindowId = id;
+                launchSnapshot = null;
+                return;
             }
         }
-        hasTrashWindow = found;
+    }
+
+    function publishOwnedWindow() {
+        adoptLaunchedWindow();
+        const index = ownedWindowIndex();
+        if (!index) {
+            ownedWindowId = ""; // closed
+            return;
+        }
+        const item = root.fullRepresentationItem;
+        if (item) {
+            const pos = item.mapToGlobal(0, 0);
+            tasksModel.requestPublishDelegateGeometry(index,
+                Qt.rect(pos.x, pos.y, item.width, item.height), item);
+        }
     }
 
     function shellQuote(s) {
         return "'" + String(s).replace(/'/g, "'\\''") + "'";
     }
 
-    // Like a task manager entry: minimize the trash window when it is the
-    // active one, raise it otherwise. Without a trash window, open a
-    // dedicated one so the trash never lands in an existing (maybe
-    // minimized) Dolphin window.
+    // Like a task manager entry: minimize our window when it is the active
+    // one, raise it otherwise. Without one, open a dedicated window so the
+    // trash never lands in an existing (maybe minimized) Dolphin window.
     function openTrash() {
-        const index = trashWindowIndex();
+        const index = ownedWindowIndex();
         if (index) {
             const active = tasksModel.data(index, TaskManager.AbstractTasksModel.IsActive);
             const minimized = tasksModel.data(index, TaskManager.AbstractTasksModel.IsMinimized);
             if (active && !minimized) {
-                publishTrashWindows(); // aim the minimize animation at us
+                publishOwnedWindow(); // aim the minimize animation at us
                 tasksModel.requestToggleMinimized(index);
             } else {
                 tasksModel.requestActivate(index);
             }
         } else {
+            launchSnapshot = dolphinWindowIds();
+            launchTime = Date.now();
             executable.run("setsid -f dolphin --new-window trash:/");
         }
     }
