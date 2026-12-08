@@ -10,5 +10,7 @@
         <!-- Icon name or absolute file path; empty falls back to the theme icon -->
         <entry name="emptyIcon" type="String"><default></default></entry>
         <entry name="fullIcon" type="String"><default></default></entry>
+        <!-- Extra space before the icon, in pixels; negative tightens it -->
+        <entry name="leadingSpacing" type="Int"><default>0</default></entry>
     </group>
 </kcfg>

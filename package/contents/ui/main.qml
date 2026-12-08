@@ -162,11 +162,21 @@ PlasmoidItem {
     fullRepresentation: MouseArea {
         id: mouseArea
 
-        // Square tile: as wide as the panel is thick (or the reverse).
-        Layout.minimumWidth: root.vertical ? -1 : height
-        Layout.preferredWidth: root.vertical ? -1 : height
-        Layout.minimumHeight: root.vertical ? width : -1
-        Layout.preferredHeight: root.vertical ? width : -1
+        // Panel thickness, and the tile length along the panel: square, plus
+        // the configured leading spacing (negative values pull the icon
+        // towards the previous applet, eating the icon's transparent edge).
+        readonly property int thickness: root.vertical ? width : height
+        readonly property int leadingSpacing: Plasmoid.configuration.leadingSpacing
+        readonly property int tileLength: Math.max(1, thickness + leadingSpacing)
+        // Same inset as the task manager icons (about 3 px in a 72 px panel).
+        readonly property int iconInset: Math.round(thickness / 24)
+
+        Layout.minimumWidth: root.vertical ? -1 : tileLength
+        Layout.preferredWidth: root.vertical ? -1 : tileLength
+        Layout.maximumWidth: root.vertical ? -1 : tileLength
+        Layout.minimumHeight: root.vertical ? tileLength : -1
+        Layout.preferredHeight: root.vertical ? tileLength : -1
+        Layout.maximumHeight: root.vertical ? tileLength : -1
 
         activeFocusOnTab: true
         hoverEnabled: true
@@ -204,9 +214,11 @@ PlasmoidItem {
         }
 
         Kirigami.Icon {
-            anchors.fill: parent
-            // Same inset as the task manager icons (about 3 px in a 72 px panel).
-            anchors.margins: Math.round(Math.min(parent.width, parent.height) / 24)
+            // Square icon box, shifted along the panel by the leading spacing.
+            width: mouseArea.thickness - 2 * mouseArea.iconInset
+            height: width
+            x: mouseArea.iconInset + (root.vertical ? 0 : mouseArea.leadingSpacing)
+            y: mouseArea.iconInset + (root.vertical ? mouseArea.leadingSpacing : 0)
             source: Plasmoid.icon
             roundToIconSize: false
             active: mouseArea.containsMouse || root.containsAcceptableDrag

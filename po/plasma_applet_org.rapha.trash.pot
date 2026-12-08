@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.rapha.trash\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 14:37+0100\n"
+"POT-Creation-Date: 2026-12-08 15:04+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -23,52 +23,62 @@ msgstr ""
 msgid "Icons"
 msgstr ""
 
-#: package/contents/ui/configIcons.qml:70
+#: package/contents/ui/configIcons.qml:72
 #, kde-format
 msgid "Choose an icon…"
 msgstr ""
 
-#: package/contents/ui/configIcons.qml:78
+#: package/contents/ui/configIcons.qml:80
 #, kde-format
 msgid "Theme icon (%1)"
 msgstr ""
 
-#: package/contents/ui/configIcons.qml:85
+#: package/contents/ui/configIcons.qml:87
 #, kde-format
 msgid "Choose…"
 msgstr ""
 
-#: package/contents/ui/configIcons.qml:90
+#: package/contents/ui/configIcons.qml:92
 #, kde-format
 msgid "Use Theme Icon"
 msgstr ""
 
-#: package/contents/ui/configIcons.qml:107
+#: package/contents/ui/configIcons.qml:109
 #, kde-format
 msgid "Icons:"
 msgstr ""
 
-#: package/contents/ui/configIcons.qml:108
+#: package/contents/ui/configIcons.qml:110
 #, kde-format
 msgid "From the icon theme"
 msgstr ""
 
-#: package/contents/ui/configIcons.qml:113
+#: package/contents/ui/configIcons.qml:115
 #, kde-format
 msgid "Custom"
 msgstr ""
 
-#: package/contents/ui/configIcons.qml:121
+#: package/contents/ui/configIcons.qml:123
 #, kde-format
 msgid "Empty trash:"
 msgstr ""
 
-#: package/contents/ui/configIcons.qml:128
+#: package/contents/ui/configIcons.qml:130
 #, kde-format
 msgid "Full trash:"
 msgstr ""
 
 #: package/contents/ui/configIcons.qml:139
+#, kde-format
+msgid "Spacing before the icon:"
+msgstr ""
+
+#: package/contents/ui/configIcons.qml:147
+#, kde-format
+msgid "px (negative moves the trash closer to the previous widget)"
+msgstr ""
+
+#: package/contents/ui/configIcons.qml:159
 #, kde-format
 msgid ""
 "Pick an icon from any installed theme, or an image file (SVG or PNG) with "

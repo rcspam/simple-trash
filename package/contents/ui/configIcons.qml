@@ -16,10 +16,12 @@ KCM.SimpleKCM {
     property bool cfg_useCustomIcons
     property string cfg_emptyIcon
     property string cfg_fullIcon
+    property int cfg_leadingSpacing
     // Stubs filled in by Plasma; they must exist on the root item.
     property bool cfg_useCustomIconsDefault
     property string cfg_emptyIconDefault
     property string cfg_fullIconDefault
+    property int cfg_leadingSpacingDefault
 
     readonly property string themeEmptyIcon: "user-trash"
     readonly property string themeFullIcon: "user-trash-full"
@@ -130,6 +132,24 @@ KCM.SimpleKCM {
             fallback: page.themeFullIcon
             target: "full"
         }
+
+        Item { Kirigami.FormData.isSection: true }
+
+        RowLayout {
+            Kirigami.FormData.label: i18n("Spacing before the icon:")
+            QQC2.SpinBox {
+                from: -40
+                to: 40
+                value: page.cfg_leadingSpacing
+                onValueModified: page.cfg_leadingSpacing = value
+            }
+            QQC2.Label {
+                text: i18n("px (negative moves the trash closer to the previous widget)")
+                opacity: 0.7
+            }
+        }
+
+        Item { Kirigami.FormData.isSection: true }
 
         QQC2.Label {
             Layout.maximumWidth: Kirigami.Units.gridUnit * 22
