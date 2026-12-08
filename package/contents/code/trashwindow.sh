@@ -14,8 +14,14 @@ runtime="${XDG_RUNTIME_DIR:-/tmp}"
 state="$runtime/org.rapha.trash.window"
 uuid=$(cat "$state" 2>/dev/null)
 
+# qdbus6 on Debian/Ubuntu/Arch, qdbus-qt6 on Fedora/openSUSE.
+for q in qdbus6 qdbus-qt6 qdbus; do
+    command -v "$q" >/dev/null 2>&1 && { QDBUS=$q; break; }
+done
+[ -n "$QDBUS" ] || exit 1
+
 window_exists() {
-    [ -n "$uuid" ] && [ -n "$(qdbus6 org.kde.KWin /KWin org.kde.KWin.getWindowInfo "$uuid" 2>/dev/null)" ]
+    [ -n "$uuid" ] && [ -n "$("$QDBUS" org.kde.KWin /KWin org.kde.KWin.getWindowInfo "$uuid" 2>/dev/null)" ]
 }
 
 # Runs a KWin script; ours() returns the owned window or null.
@@ -37,10 +43,10 @@ $1
 }
 EOF
     name="org.rapha.trash.$$"
-    id=$(qdbus6 org.kde.KWin /Scripting org.kde.kwin.Scripting.loadScript "$file" "$name")
-    qdbus6 org.kde.KWin "/Scripting/Script$id" org.kde.kwin.Script.run
+    id=$("$QDBUS" org.kde.KWin /Scripting org.kde.kwin.Scripting.loadScript "$file" "$name")
+    "$QDBUS" org.kde.KWin "/Scripting/Script$id" org.kde.kwin.Script.run
     # KWin loads the file asynchronously: unload a bit later.
-    ( sleep 2; qdbus6 org.kde.KWin /Scripting org.kde.kwin.Scripting.unloadScript "$name" >/dev/null; rm -f "$file" ) >/dev/null 2>&1 &
+    ( sleep 2; "$QDBUS" org.kde.KWin /Scripting org.kde.kwin.Scripting.unloadScript "$name" >/dev/null; rm -f "$file" ) >/dev/null 2>&1 &
 }
 
 case "$1" in

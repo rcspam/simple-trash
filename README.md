@@ -31,3 +31,18 @@ Install or update:
 
     ./build-translations.sh
     kpackagetool6 -t Plasma/Applet -i package   # or -u to update
+
+## Requirements
+
+Plasma 6 on Wayland or X11, Dolphin, and the usual KDE command line tools:
+`kdialog`, `ktrash6`, `kioclient`, `kstart`, and `qdbus6` (named `qdbus-qt6`
+on some distributions). The magic lamp minimize effect is optional.
+
+## Install
+
+```
+kpackagetool6 -t Plasma/Applet -i package
+```
+
+or from the KDE Store: right click on the panel, Add Widgets, Get New
+Widgets, then search for "Simple Trash".
