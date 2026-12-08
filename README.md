@@ -41,8 +41,11 @@ on some distributions). The magic lamp minimize effect is optional.
 ## Install
 
 ```
+git clone https://github.com/rcspam/simple-trash
+cd simple-trash
 kpackagetool6 -t Plasma/Applet -i package
 ```
 
-or from the KDE Store: right click on the panel, Add Widgets, Get New
-Widgets, then search for "Simple Trash".
+Update with `kpackagetool6 -t Plasma/Applet -u package`.
+
+KDE Store page: https://store.kde.org/p/2383774/
