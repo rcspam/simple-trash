@@ -17,6 +17,7 @@ import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasma5support as Plasma5Support
 import org.kde.draganddrop as DragDrop
 import org.kde.kirigami as Kirigami
+import org.kde.taskmanager as TaskManager
 
 PlasmoidItem {
     id: root
@@ -117,12 +118,75 @@ PlasmoidItem {
         }
     }
 
+    // Dolphin windows showing the trash minimize into this icon (magic
+    // lamp) instead of the Dolphin task: publish our geometry for them,
+    // shortly after the task manager has published its own.
+    TaskManager.TasksModel {
+        id: tasksModel
+        groupMode: TaskManager.TasksModel.GroupDisabled
+        onRowsInserted: publishTimer.restart()
+        onDataChanged: publishTimer.restart()
+        onCountChanged: publishTimer.restart()
+    }
+
+    Timer {
+        id: publishTimer
+        interval: 400
+        onTriggered: root.publishTrashWindows()
+    }
+
+    function isTrashWindow(index) {
+        if (!tasksModel.data(index, TaskManager.AbstractTasksModel.IsWindow)) {
+            return false;
+        }
+        const appId = String(tasksModel.data(index, TaskManager.AbstractTasksModel.AppId) || "")
+            .replace(/\.desktop$/, "");
+        if (appId !== "org.kde.dolphin") {
+            return false;
+        }
+        // Dolphin titles its window after the current folder: "Trash — Dolphin".
+        const title = String(tasksModel.data(index, Qt.DisplayRole) || "");
+        return title === Plasmoid.title || title.startsWith(Plasmoid.title + " ");
+    }
+
+    function trashWindowIndex() {
+        for (let row = 0; row < tasksModel.count; row++) {
+            const index = tasksModel.makeModelIndex(row);
+            if (isTrashWindow(index)) {
+                return index;
+            }
+        }
+        return null;
+    }
+
+    function publishTrashWindows() {
+        const item = root.fullRepresentationItem;
+        if (!item) {
+            return;
+        }
+        for (let row = 0; row < tasksModel.count; row++) {
+            const index = tasksModel.makeModelIndex(row);
+            if (isTrashWindow(index)) {
+                const pos = item.mapToGlobal(0, 0);
+                tasksModel.requestPublishDelegateGeometry(index,
+                    Qt.rect(pos.x, pos.y, item.width, item.height), item);
+            }
+        }
+    }
+
     function shellQuote(s) {
         return "'" + String(s).replace(/'/g, "'\\''") + "'";
     }
 
+    // Reuse the trash window if there is one, otherwise open a dedicated
+    // window so the trash never lands in an existing (maybe minimized) one.
     function openTrash() {
-        executable.run("setsid -f dolphin trash:/");
+        const index = trashWindowIndex();
+        if (index) {
+            tasksModel.requestActivate(index);
+        } else {
+            executable.run("setsid -f dolphin --new-window trash:/");
+        }
     }
 
     function trashUrls(urls) {
@@ -187,6 +251,11 @@ PlasmoidItem {
         acceptedButtons: Qt.LeftButton
 
         onClicked: Plasmoid.activated()
+
+        onXChanged: publishTimer.restart()
+        onYChanged: publishTimer.restart()
+        onWidthChanged: publishTimer.restart()
+        onHeightChanged: publishTimer.restart()
 
         Keys.onPressed: event => {
             switch (event.key) {
