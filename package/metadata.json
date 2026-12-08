@@ -1,0 +1,17 @@
+{
+    "KPlugin": {
+        "Authors": [{ "Name": "Raphaël" }],
+        "Category": "File System",
+        "Description": "Full-size, colored trash can for panels and docks",
+        "Description[fr]": "Corbeille en couleur, à la taille du panneau ou du dock",
+        "Icon": "user-trash",
+        "Id": "org.rapha.trash",
+        "Name": "Trash (full size)",
+        "Name[fr]": "Corbeille (pleine taille)",
+        "Version": "1.0",
+        "License": "GPL-3.0+",
+        "EnabledByDefault": true
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "KPackageStructure": "Plasma/Applet"
+}
