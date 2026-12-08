@@ -6,8 +6,8 @@
         "Description[fr]": "Corbeille en couleur, à la taille du panneau ou du dock",
         "Icon": "user-trash",
         "Id": "org.rapha.trash",
-        "Name": "Trash (full size)",
-        "Name[fr]": "Corbeille (pleine taille)",
+        "Name": "Simple Trash",
+        "Name[fr]": "Corbeille simple",
         "Version": "1.0",
         "License": "GPL-3.0+",
         "EnabledByDefault": true

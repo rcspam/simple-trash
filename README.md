@@ -1,4 +1,4 @@
-# Trash (full size)
+# Simple Trash
 
 Pure QML Plasma 6 trash widget (`org.rapha.trash`), a drop-in replacement for
 `org.kde.plasma.trash` in panels and docks:
