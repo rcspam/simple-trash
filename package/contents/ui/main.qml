@@ -178,12 +178,20 @@ PlasmoidItem {
         return "'" + String(s).replace(/'/g, "'\\''") + "'";
     }
 
-    // Reuse the trash window if there is one, otherwise open a dedicated
-    // window so the trash never lands in an existing (maybe minimized) one.
+    // Like a task manager entry: minimize the trash window when it is the
+    // active one, raise it otherwise. Without a trash window, open a
+    // dedicated one so the trash never lands in an existing (maybe
+    // minimized) Dolphin window.
     function openTrash() {
         const index = trashWindowIndex();
         if (index) {
-            tasksModel.requestActivate(index);
+            const active = tasksModel.data(index, TaskManager.AbstractTasksModel.IsActive);
+            const minimized = tasksModel.data(index, TaskManager.AbstractTasksModel.IsMinimized);
+            if (active && !minimized) {
+                tasksModel.requestToggleMinimized(index);
+            } else {
+                tasksModel.requestActivate(index);
+            }
         } else {
             executable.run("setsid -f dolphin --new-window trash:/");
         }
