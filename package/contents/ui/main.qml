@@ -118,43 +118,41 @@ PlasmoidItem {
         }
     }
 
-    // The Dolphin window opened by this widget belongs to it: it minimizes
-    // into this icon (magic lamp) instead of the Dolphin task. Other Dolphin
-    // windows are left alone, even when they show the trash. The window is
-    // tracked by its id, not its title, so browsing elsewhere in it changes
-    // nothing.
+    // The Dolphin window opened by this widget belongs to it alone. Once
+    // seen in the tasks model, the widget publishes its own geometry for it
+    // (so the magic lamp minimizes it into this icon), then KWin hides it
+    // from the task bar: the Dolphin task never shows or touches it. Other
+    // Dolphin windows are left alone, even when they show the trash.
+    // contents/code/trashwindow.sh does the KWin side.
+    readonly property string helper:
+        shellQuote(String(Qt.resolvedUrl("../code/trashwindow.sh")).replace(/^file:\/\//, ""))
+
     TaskManager.TasksModel {
         id: tasksModel
         groupMode: TaskManager.TasksModel.GroupDisabled
-        onRowsInserted: publishTimer.restart()
-        onRowsRemoved: publishTimer.restart()
+        onRowsInserted: claimTimer.restart()
     }
 
     Timer {
-        id: publishTimer
+        id: claimTimer
         interval: 400
-        onTriggered: root.publishOwnedWindow()
+        onTriggered: root.claimPendingWindow()
     }
 
-    // The task manager republishes its own geometry for every window from
-    // time to time (startup, layout changes); keep ours on top while our
-    // window exists.
-    Timer {
-        interval: 1500
-        repeat: true
-        running: root.ownedWindowId !== ""
-        onTriggered: root.publishOwnedWindow()
-    }
-
-    // Id of the window we opened, and the Dolphin windows that existed when
-    // we launched it (the new one is the one not in this list).
-    property string ownedWindowId: ""
+    // Dolphin windows present when we launched ours (the new one is the
+    // one not in this list), or the uuid of our window shown again in the
+    // task bar for a geometry update.
     property var launchSnapshot: null
     property double launchTime: 0
+    property string pendingUuid: ""
+
+    function normalizedUuid(id) {
+        return String(id).replace(/[{}]/g, "").toLowerCase();
+    }
 
     function windowId(index) {
         const ids = tasksModel.data(index, TaskManager.AbstractTasksModel.WinIdList);
-        return ids && ids.length > 0 ? String(ids[0]) : "";
+        return ids && ids.length > 0 ? normalizedUuid(ids[0]) : "";
     }
 
     function isDolphinWindow(index) {
@@ -177,54 +175,60 @@ PlasmoidItem {
         return ids;
     }
 
-    function ownedWindowIndex() {
-        if (ownedWindowId === "") {
-            return null;
-        }
-        for (let row = 0; row < tasksModel.count; row++) {
-            const index = tasksModel.makeModelIndex(row);
-            if (windowId(index) === ownedWindowId) {
-                return index;
-            }
-        }
-        return null;
-    }
-
-    // Picks up the window we just launched: the first Dolphin window that
-    // was not there at launch time, within a few seconds.
-    function adoptLaunchedWindow() {
-        if (!launchSnapshot) {
-            return;
-        }
-        if (Date.now() - launchTime > 10000) {
+    function claimPendingWindow() {
+        if (launchSnapshot && Date.now() - launchTime > 15000) {
             launchSnapshot = null;
+        }
+        if (!launchSnapshot && pendingUuid === "") {
             return;
         }
         for (let row = 0; row < tasksModel.count; row++) {
             const index = tasksModel.makeModelIndex(row);
+            if (!isDolphinWindow(index)) {
+                continue;
+            }
             const id = windowId(index);
-            if (isDolphinWindow(index) && id !== "" && launchSnapshot.indexOf(id) < 0) {
-                ownedWindowId = id;
+            const isNew = launchSnapshot && id !== "" && launchSnapshot.indexOf(id) < 0;
+            if (isNew || (pendingUuid !== "" && id === pendingUuid)) {
                 launchSnapshot = null;
+                pendingUuid = "";
+                claim(index, id);
                 return;
             }
         }
     }
 
-    function publishOwnedWindow() {
-        adoptLaunchedWindow();
-        const index = ownedWindowIndex();
-        if (!index) {
-            ownedWindowId = ""; // closed
-            return;
-        }
+    function claim(index, id) {
         const item = root.fullRepresentationItem;
         if (item) {
             const pos = item.mapToGlobal(0, 0);
             tasksModel.requestPublishDelegateGeometry(index,
                 Qt.rect(pos.x, pos.y, item.width, item.height), item);
         }
+        executable.run(helper + " adopt " + shellQuote(id));
     }
+
+    // Shows our window in the task bar again for a moment so its icon
+    // geometry can be republished (startup, widget moved).
+    function reclaim() {
+        if (launchSnapshot) {
+            return;
+        }
+        executable.run(helper + " release", (exitCode, stdout) => {
+            if (exitCode === 0) {
+                pendingUuid = normalizedUuid(String(stdout).trim());
+                claimTimer.restart();
+            }
+        });
+    }
+
+    Timer {
+        id: reclaimTimer
+        interval: 1500
+        onTriggered: root.reclaim()
+    }
+
+    Component.onCompleted: reclaimTimer.start()
 
     function shellQuote(s) {
         return "'" + String(s).replace(/'/g, "'\\''") + "'";
@@ -234,21 +238,15 @@ PlasmoidItem {
     // one, raise it otherwise. Without one, open a dedicated window so the
     // trash never lands in an existing (maybe minimized) Dolphin window.
     function openTrash() {
-        const index = ownedWindowIndex();
-        if (index) {
-            const active = tasksModel.data(index, TaskManager.AbstractTasksModel.IsActive);
-            const minimized = tasksModel.data(index, TaskManager.AbstractTasksModel.IsMinimized);
-            if (active && !minimized) {
-                publishOwnedWindow(); // aim the minimize animation at us
-                tasksModel.requestToggleMinimized(index);
-            } else {
-                tasksModel.requestActivate(index);
+        executable.run(helper + " toggle", exitCode => {
+            if (exitCode === 3) {
+                launchSnapshot = dolphinWindowIds();
+                launchTime = Date.now();
+                // kstart puts Dolphin in its own systemd scope, so a plasmashell
+                // restart does not take the window down with it.
+                executable.run("kstart -- dolphin --new-window trash:/");
             }
-        } else {
-            launchSnapshot = dolphinWindowIds();
-            launchTime = Date.now();
-            executable.run("setsid -f dolphin --new-window trash:/");
-        }
+        });
     }
 
     function trashUrls(urls) {
@@ -314,10 +312,10 @@ PlasmoidItem {
 
         onClicked: Plasmoid.activated()
 
-        onXChanged: publishTimer.restart()
-        onYChanged: publishTimer.restart()
-        onWidthChanged: publishTimer.restart()
-        onHeightChanged: publishTimer.restart()
+        onXChanged: reclaimTimer.restart()
+        onYChanged: reclaimTimer.restart()
+        onWidthChanged: reclaimTimer.restart()
+        onHeightChanged: reclaimTimer.restart()
 
         Keys.onPressed: event => {
             switch (event.key) {

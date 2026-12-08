@@ -12,12 +12,16 @@ Pure QML Plasma 6 trash widget (`org.rapha.trash`), a drop-in replacement for
 - settings page (right click, Configure): theme icons or custom icons for
   the empty and full trash, as an icon name or an SVG/PNG file. Stored in
   the applet config (`useCustomIcons`, `emptyIcon`, `fullIcon`).
-- click opens the trash in a dedicated Dolphin window (`--new-window`);
-  later clicks raise it, or minimize it when it is active, like a task
-  manager entry. That window, tracked by its window id, minimizes into the
-  trash icon (magic lamp): the widget publishes its own geometry for it
-  through the TaskManager model. Other Dolphin windows are left alone, even
-  when they show the trash. The link is lost when plasmashell restarts.
+- click opens the trash in a dedicated Dolphin window (`kstart -- dolphin
+  --new-window trash:/`, in its own systemd scope so it survives a
+  plasmashell restart); later clicks raise it, or minimize it when it is
+  active. That window belongs to the widget alone: once it shows up, the
+  widget publishes its own geometry for it through the TaskManager model
+  (the magic lamp then minimizes it into the trash icon), and KWin hides it
+  from the task bar, so the Dolphin task never lists or touches it. Other
+  Dolphin windows are left alone, even when they show the trash.
+  `contents/code/trashwindow.sh` drives the KWin side; the window uuid is
+  kept in `$XDG_RUNTIME_DIR/org.rapha.trash.window`.
 - layout page: spacing before and after the icon (px, negative values pull
   the trash towards its neighbor) and margin around the icon (automatic,
   like the task manager, or fixed in px). Stored as `leadingSpacing`,
