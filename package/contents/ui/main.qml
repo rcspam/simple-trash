@@ -135,6 +135,17 @@ PlasmoidItem {
         onTriggered: root.publishTrashWindows()
     }
 
+    // The task manager republishes its own geometry for every window from
+    // time to time (startup, layout changes); keep ours on top while a
+    // trash window exists.
+    property bool hasTrashWindow: false
+    Timer {
+        interval: 1500
+        repeat: true
+        running: root.hasTrashWindow
+        onTriggered: root.publishTrashWindows()
+    }
+
     function isTrashWindow(index) {
         if (!tasksModel.data(index, TaskManager.AbstractTasksModel.IsWindow)) {
             return false;
@@ -164,14 +175,17 @@ PlasmoidItem {
         if (!item) {
             return;
         }
+        let found = false;
         for (let row = 0; row < tasksModel.count; row++) {
             const index = tasksModel.makeModelIndex(row);
             if (isTrashWindow(index)) {
+                found = true;
                 const pos = item.mapToGlobal(0, 0);
                 tasksModel.requestPublishDelegateGeometry(index,
                     Qt.rect(pos.x, pos.y, item.width, item.height), item);
             }
         }
+        hasTrashWindow = found;
     }
 
     function shellQuote(s) {
@@ -188,6 +202,7 @@ PlasmoidItem {
             const active = tasksModel.data(index, TaskManager.AbstractTasksModel.IsActive);
             const minimized = tasksModel.data(index, TaskManager.AbstractTasksModel.IsMinimized);
             if (active && !minimized) {
+                publishTrashWindows(); // aim the minimize animation at us
                 tasksModel.requestToggleMinimized(index);
             } else {
                 tasksModel.requestActivate(index);
