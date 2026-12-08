@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.rapha.trash\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 15:04+0100\n"
+"POT-Creation-Date: 2026-12-08 15:06+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -23,66 +23,102 @@ msgstr ""
 msgid "Icons"
 msgstr ""
 
-#: package/contents/ui/configIcons.qml:72
+#: package/contents/config/config.qml:11
+#, kde-format
+msgid "Layout"
+msgstr ""
+
+#: package/contents/ui/configIcons.qml:77
 #, kde-format
 msgid "Choose an icon…"
 msgstr ""
 
-#: package/contents/ui/configIcons.qml:80
+#: package/contents/ui/configIcons.qml:85
 #, kde-format
 msgid "Theme icon (%1)"
 msgstr ""
 
-#: package/contents/ui/configIcons.qml:87
+#: package/contents/ui/configIcons.qml:92
 #, kde-format
 msgid "Choose…"
 msgstr ""
 
-#: package/contents/ui/configIcons.qml:92
+#: package/contents/ui/configIcons.qml:97
 #, kde-format
 msgid "Use Theme Icon"
 msgstr ""
 
-#: package/contents/ui/configIcons.qml:109
+#: package/contents/ui/configIcons.qml:114
 #, kde-format
 msgid "Icons:"
 msgstr ""
 
-#: package/contents/ui/configIcons.qml:110
+#: package/contents/ui/configIcons.qml:115
 #, kde-format
 msgid "From the icon theme"
 msgstr ""
 
-#: package/contents/ui/configIcons.qml:115
+#: package/contents/ui/configIcons.qml:120
 #, kde-format
 msgid "Custom"
 msgstr ""
 
-#: package/contents/ui/configIcons.qml:123
+#: package/contents/ui/configIcons.qml:128
 #, kde-format
 msgid "Empty trash:"
 msgstr ""
 
-#: package/contents/ui/configIcons.qml:130
+#: package/contents/ui/configIcons.qml:135
 #, kde-format
 msgid "Full trash:"
 msgstr ""
 
-#: package/contents/ui/configIcons.qml:139
-#, kde-format
-msgid "Spacing before the icon:"
-msgstr ""
-
-#: package/contents/ui/configIcons.qml:147
-#, kde-format
-msgid "px (negative moves the trash closer to the previous widget)"
-msgstr ""
-
-#: package/contents/ui/configIcons.qml:159
+#: package/contents/ui/configIcons.qml:146
 #, kde-format
 msgid ""
 "Pick an icon from any installed theme, or an image file (SVG or PNG) with "
 "“Browse…” in the dialog. An unset icon falls back to the theme icon."
+msgstr ""
+
+#: package/contents/ui/configLayout.qml:32
+#, kde-format
+msgid "Spacing before the icon:"
+msgstr ""
+
+#: package/contents/ui/configLayout.qml:39
+#: package/contents/ui/configLayout.qml:50
+#: package/contents/ui/configLayout.qml:79
+#, kde-format
+msgid "px"
+msgstr ""
+
+#: package/contents/ui/configLayout.qml:43
+#, kde-format
+msgid "Spacing after the icon:"
+msgstr ""
+
+#: package/contents/ui/configLayout.qml:58
+#, kde-format
+msgid ""
+"A negative value brings the trash closer to its neighbor. Useful when the "
+"icon has transparent edges."
+msgstr ""
+
+#: package/contents/ui/configLayout.qml:64
+#, kde-format
+msgid "Margin around the icon:"
+msgstr ""
+
+#: package/contents/ui/configLayout.qml:67
+#, kde-format
+msgid "Automatic"
+msgstr ""
+
+#: package/contents/ui/configLayout.qml:87
+#, kde-format
+msgid ""
+"Automatic matches the task manager icons. A smaller margin makes the icon "
+"bigger."
 msgstr ""
 
 #: package/contents/ui/main.qml:35

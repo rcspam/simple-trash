@@ -163,13 +163,17 @@ PlasmoidItem {
         id: mouseArea
 
         // Panel thickness, and the tile length along the panel: square, plus
-        // the configured leading spacing (negative values pull the icon
-        // towards the previous applet, eating the icon's transparent edge).
+        // the configured spacings (negative values pull the icon towards
+        // its neighbor, eating the icon's transparent edge).
         readonly property int thickness: root.vertical ? width : height
         readonly property int leadingSpacing: Plasmoid.configuration.leadingSpacing
-        readonly property int tileLength: Math.max(1, thickness + leadingSpacing)
-        // Same inset as the task manager icons (about 3 px in a 72 px panel).
-        readonly property int iconInset: Math.round(thickness / 24)
+        readonly property int trailingSpacing: Plasmoid.configuration.trailingSpacing
+        readonly property int tileLength: Math.max(1, thickness + leadingSpacing + trailingSpacing)
+        // Automatic (-1): same inset as the task manager icons, about 3 px
+        // in a 72 px panel.
+        readonly property int iconInset: Plasmoid.configuration.iconInset >= 0
+            ? Math.min(Plasmoid.configuration.iconInset, Math.floor((thickness - 1) / 2))
+            : Math.round(thickness / 24)
 
         Layout.minimumWidth: root.vertical ? -1 : tileLength
         Layout.preferredWidth: root.vertical ? -1 : tileLength

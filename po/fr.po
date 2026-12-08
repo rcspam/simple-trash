@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.rapha.trash\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 15:04+0100\n"
+"POT-Creation-Date: 2026-12-08 15:06+0100\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -14,62 +14,57 @@ msgstr ""
 msgid "Icons"
 msgstr "Icônes"
 
-#: package/contents/ui/configIcons.qml:72
+#: package/contents/config/config.qml:11
+#, kde-format
+msgid "Layout"
+msgstr "Disposition"
+
+#: package/contents/ui/configIcons.qml:77
 #, kde-format
 msgid "Choose an icon…"
 msgstr "Choisir une icône…"
 
-#: package/contents/ui/configIcons.qml:80
+#: package/contents/ui/configIcons.qml:85
 #, kde-format
 msgid "Theme icon (%1)"
 msgstr "Icône du thème (%1)"
 
-#: package/contents/ui/configIcons.qml:87
+#: package/contents/ui/configIcons.qml:92
 #, kde-format
 msgid "Choose…"
 msgstr "Choisir…"
 
-#: package/contents/ui/configIcons.qml:92
+#: package/contents/ui/configIcons.qml:97
 #, kde-format
 msgid "Use Theme Icon"
 msgstr "Icône du thème"
 
-#: package/contents/ui/configIcons.qml:109
+#: package/contents/ui/configIcons.qml:114
 #, kde-format
 msgid "Icons:"
 msgstr "Icônes :"
 
-#: package/contents/ui/configIcons.qml:110
+#: package/contents/ui/configIcons.qml:115
 #, kde-format
 msgid "From the icon theme"
 msgstr "Celles du thème d'icônes"
 
-#: package/contents/ui/configIcons.qml:115
+#: package/contents/ui/configIcons.qml:120
 #, kde-format
 msgid "Custom"
 msgstr "Personnalisées"
 
-#: package/contents/ui/configIcons.qml:123
+#: package/contents/ui/configIcons.qml:128
 #, kde-format
 msgid "Empty trash:"
 msgstr "Corbeille vide :"
 
-#: package/contents/ui/configIcons.qml:130
+#: package/contents/ui/configIcons.qml:135
 #, kde-format
 msgid "Full trash:"
 msgstr "Corbeille pleine :"
 
-#: package/contents/ui/configIcons.qml:139
-#, kde-format
-msgid "Spacing before the icon:"
-msgstr "Espacement avant l'icône :"
-
-#: package/contents/ui/configIcons.qml:147
-#, kde-format
-msgid "px (negative moves the trash closer to the previous widget)"
-msgstr "px (négatif : rapproche la corbeille du widget précédent)"
-
-#: package/contents/ui/configIcons.qml:159
+#: package/contents/ui/configIcons.qml:146
 #, kde-format
 msgid ""
 "Pick an icon from any installed theme, or an image file (SVG or PNG) with "
@@ -78,6 +73,51 @@ msgstr ""
 "Choisissez une icône dans n'importe quel thème installé, ou un fichier image "
 "(SVG ou PNG) avec « Parcourir… » dans la fenêtre. Une icône laissée vide "
 "reprend celle du thème."
+
+#: package/contents/ui/configLayout.qml:32
+#, kde-format
+msgid "Spacing before the icon:"
+msgstr "Espacement avant l'icône :"
+
+#: package/contents/ui/configLayout.qml:39
+#: package/contents/ui/configLayout.qml:50
+#: package/contents/ui/configLayout.qml:79
+#, kde-format
+msgid "px"
+msgstr "px"
+
+#: package/contents/ui/configLayout.qml:43
+#, kde-format
+msgid "Spacing after the icon:"
+msgstr "Espacement après l'icône :"
+
+#: package/contents/ui/configLayout.qml:58
+#, kde-format
+msgid ""
+"A negative value brings the trash closer to its neighbor. Useful when the "
+"icon has transparent edges."
+msgstr ""
+"Une valeur négative rapproche la corbeille de son voisin. Utile quand "
+"l'icône a des bords transparents."
+
+#: package/contents/ui/configLayout.qml:64
+#, kde-format
+msgid "Margin around the icon:"
+msgstr "Marge autour de l'icône :"
+
+#: package/contents/ui/configLayout.qml:67
+#, kde-format
+msgid "Automatic"
+msgstr "Automatique"
+
+#: package/contents/ui/configLayout.qml:87
+#, kde-format
+msgid ""
+"Automatic matches the task manager icons. A smaller margin makes the icon "
+"bigger."
+msgstr ""
+"Automatique : comme les icônes du gestionnaire de tâches. Une marge plus "
+"petite agrandit l'icône."
 
 #: package/contents/ui/main.qml:35
 #, kde-format

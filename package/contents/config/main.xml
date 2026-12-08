@@ -12,5 +12,10 @@
         <entry name="fullIcon" type="String"><default></default></entry>
         <!-- Extra space before the icon, in pixels; negative tightens it -->
         <entry name="leadingSpacing" type="Int"><default>0</default></entry>
+        <!-- Extra space after the icon, in pixels; negative tightens it -->
+        <entry name="trailingSpacing" type="Int"><default>0</default></entry>
+        <!-- Margin around the icon inside its square, in pixels; -1 = automatic
+             (panel thickness / 24, like the task manager launchers) -->
+        <entry name="iconInset" type="Int"><default>-1</default></entry>
     </group>
 </kcfg>
