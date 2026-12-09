@@ -8,7 +8,7 @@
         "Id": "org.rapha.trash",
         "Name": "Simple Trash",
         "Name[fr]": "Corbeille simple",
-        "Version": "1.0",
+        "Version": "1.1",
         "License": "GPL-3.0+",
         "EnabledByDefault": true
     },

@@ -44,10 +44,10 @@ From the KDE Store: right click on the panel, Add Widgets, Get New
 Widgets, then search for "Simple Trash"
 (https://store.kde.org/p/2383774/).
 
-Or download `simple-trash-1.0.plasmoid` from the GitHub releases and run:
+Or download `simple-trash-1.1.plasmoid` from the GitHub releases and run:
 
 ```
-kpackagetool6 -t Plasma/Applet -i simple-trash-1.0.plasmoid
+kpackagetool6 -t Plasma/Applet -i simple-trash-1.1.plasmoid
 ```
 
 From a clone of this repository: `kpackagetool6 -t Plasma/Applet -i package`.

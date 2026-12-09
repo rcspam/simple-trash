@@ -9,6 +9,8 @@
 #   adopt UUID    remember UUID and hide that window from the task bar
 #   release       show the window in the task bar again so the widget can
 #                 republish its icon geometry; prints the uuid, exit 3 if none
+#   confirm TITLE TEXT LABEL
+#                 Empty Trash confirmation, hidden from the task bar
 
 runtime="${XDG_RUNTIME_DIR:-/tmp}"
 state="$runtime/org.rapha.trash.window"
@@ -49,7 +51,39 @@ EOF
     ( sleep 2; "$QDBUS" org.kde.KWin /Scripting org.kde.kwin.Scripting.unloadScript "$name" >/dev/null; rm -f "$file" ) >/dev/null 2>&1 &
 }
 
+# Shows a kdialog warning and keeps it out of the task bar, the pager and
+# the window switcher: the dialog belongs to the widget, not to an app.
+# Exits with kdialog's code (0 = continue).
+confirm() {
+    kdialog --title "$1" --icon user-trash-full \
+        --warningcontinuecancel "$2" --continue-label "$3" &
+    pid=$!
+    file=$(mktemp "$runtime/org.rapha.trash.XXXXXX.js") || exit 1
+    cat > "$file" <<EOF
+function hide(w) {
+    if (w.pid === $pid) {
+        w.skipTaskbar = true;
+        w.skipPager = true;
+        w.skipSwitcher = true;
+    }
+}
+workspace.windowList().forEach(hide);
+workspace.windowAdded.connect(hide);
+EOF
+    name="org.rapha.trash.confirm.$$"
+    id=$("$QDBUS" org.kde.KWin /Scripting org.kde.kwin.Scripting.loadScript "$file" "$name")
+    "$QDBUS" org.kde.KWin "/Scripting/Script$id" org.kde.kwin.Script.run
+    wait "$pid"
+    rc=$?
+    "$QDBUS" org.kde.KWin /Scripting org.kde.kwin.Scripting.unloadScript "$name" >/dev/null
+    rm -f "$file"
+    exit "$rc"
+}
+
 case "$1" in
+confirm)
+    confirm "$2" "$3" "$4"
+    ;;
 toggle)
     if ! window_exists; then
         rm -f "$state"

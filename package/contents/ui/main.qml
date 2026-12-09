@@ -255,10 +255,10 @@ PlasmoidItem {
     }
 
     function confirmAndEmpty() {
-        const cmd = "kdialog --title " + shellQuote(i18n("Empty Trash"))
-            + " --icon user-trash-full"
-            + " --warningcontinuecancel " + shellQuote(i18n("Do you really want to empty the trash? All items will be deleted."))
-            + " --continue-label " + shellQuote(i18n("Empty Trash"));
+        // The helper keeps the dialog out of the task bar.
+        const cmd = helper + " confirm " + shellQuote(i18n("Empty Trash"))
+            + " " + shellQuote(i18n("Do you really want to empty the trash? All items will be deleted."))
+            + " " + shellQuote(i18n("Empty Trash"));
         executable.run(cmd, exitCode => {
             if (exitCode !== 0) {
                 return; // cancelled
