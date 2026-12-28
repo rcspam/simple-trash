@@ -47,7 +47,6 @@ PlasmoidItem {
     // sitting inside the panel padding.
     Plasmoid.constraintHints: Plasmoid.CanFillArea
     Plasmoid.status: hasContents ? PlasmaCore.Types.ActiveStatus : PlasmaCore.Types.PassiveStatus
-    Plasmoid.busy: emptying
 
     readonly property string statusText: {
         if (emptying) {
@@ -254,18 +253,23 @@ PlasmoidItem {
         executable.run("kioclient move " + quoted + " trash:/");
     }
 
+    ConfirmDialog {
+        id: confirmDialog
+        title: i18n("Empty Trash")
+        message: i18n("Do you really want to empty the trash? All items will be deleted.")
+        acceptText: i18n("Empty Trash")
+        iconName: root.fullIcon
+        // Opens next to the icon, on the outer side of the panel.
+        visualParent: root.fullRepresentationItem
+        location: Plasmoid.location
+        onAccepted: {
+            root.emptying = true;
+            executable.run("ktrash6 --empty", () => { root.emptying = false; });
+        }
+    }
+
     function confirmAndEmpty() {
-        // The helper keeps the dialog out of the task bar.
-        const cmd = helper + " confirm " + shellQuote(i18n("Empty Trash"))
-            + " " + shellQuote(i18n("Do you really want to empty the trash? All items will be deleted."))
-            + " " + shellQuote(i18n("Empty Trash"));
-        executable.run(cmd, exitCode => {
-            if (exitCode !== 0) {
-                return; // cancelled
-            }
-            emptying = true;
-            executable.run("ktrash6 --empty", () => { emptying = false; });
-        });
+        confirmDialog.open();
     }
 
     function localFileUrls(urls) {

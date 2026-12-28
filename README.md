@@ -7,8 +7,8 @@ Pure QML Plasma 6 trash widget (`org.rapha.trash`), a drop-in replacement for
   panel thickness like the task manager launchers (`CanFillArea`);
 - switches empty/full by watching `$XDG_DATA_HOME/Trash/files`;
 - click opens `trash:/` in Dolphin, dropped files go to the trash
-  (`kioclient move`), "Empty Trash" asks for confirmation (`kdialog`) then runs
-  `ktrash6 --empty`;
+  (`kioclient move`), "Empty Trash" asks for confirmation in a Plasma
+  dialog next to the icon, then runs `ktrash6 --empty`;
 - settings page (right click, Configure): theme icons or custom icons for
   the empty and full trash, as an icon name or an SVG/PNG file. Stored in
   the applet config (`useCustomIcons`, `emptyIcon`, `fullIcon`).
@@ -35,7 +35,7 @@ Install or update:
 ## Requirements
 
 Plasma 6 on Wayland or X11, Dolphin, and the usual KDE command line tools:
-`kdialog`, `ktrash6`, `kioclient`, `kstart`, and `qdbus6` (named `qdbus-qt6`
+`ktrash6`, `kioclient`, `kstart`, and `qdbus6` (named `qdbus-qt6`
 on some distributions). The magic lamp minimize effect is optional.
 
 ## Install
@@ -44,10 +44,10 @@ From the KDE Store: right click on the panel, Add Widgets, Get New
 Widgets, then search for "Simple Trash"
 (https://store.kde.org/p/2383774/).
 
-Or download `simple-trash-1.1.plasmoid` from the GitHub releases and run:
+Or download `simple-trash-1.2.plasmoid` from the GitHub releases and run:
 
 ```
-kpackagetool6 -t Plasma/Applet -i simple-trash-1.1.plasmoid
+kpackagetool6 -t Plasma/Applet -i simple-trash-1.2.plasmoid
 ```
 
 From a clone of this repository: `kpackagetool6 -t Plasma/Applet -i package`.
