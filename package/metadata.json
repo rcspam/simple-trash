@@ -1,6 +1,6 @@
 {
     "KPlugin": {
-        "Authors": [{ "Name": "Raphaël" }],
+        "Authors": [{ "Name": "rcspam", "Email": "rcspam4gh@gmail.com" }],
         "Category": "File System",
         "Description": "Full-size, colored trash can for panels and docks",
         "Description[fr]": "Corbeille en couleur, à la taille du panneau ou du dock",
@@ -9,6 +9,8 @@
         "Name": "Simple Trash",
         "Name[fr]": "Corbeille simple",
         "Version": "1.2",
+        "Website": "https://github.com/rcspam/simple-trash",
+        "BugReportUrl": "https://github.com/rcspam/simple-trash/issues",
         "License": "GPL-3.0+",
         "EnabledByDefault": true
     },
